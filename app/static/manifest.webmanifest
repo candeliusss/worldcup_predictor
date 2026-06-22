@@ -1,0 +1,36 @@
+{
+  "name": "World Cup Predictor",
+  "short_name": "WCP",
+  "description": "Predicción visual de mercados para partidos del Mundial.",
+  "start_url": "/app-v23",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#06282c",
+  "theme_color": "#06282c",
+  "categories": [
+    "sports",
+    "utilities"
+  ],
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

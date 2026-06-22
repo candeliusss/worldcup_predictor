@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Cup Predictor</title>
+  <link rel="stylesheet" href="/static/v9.css?v=9">
+</head>
+<body>
+  <main class="v9-shell">
+    <header class="v9-hero">
+      <div class="v9-hero-copy">
+        <p class="v9-kicker">World Cup Predictor</p>
+        <h1>Predicción estadística de partidos</h1>
+        <p class="v9-subtitle">Modelo predictivo para análisis de partidos y detección de oportunidades de valor basado en probabilidades y cuotas de mercado.</p>
+      </div>
+      <div class="v9-hero-actions">
+        <button id="refreshBtn" class="v9-btn v9-btn-primary">Actualizar</button>
+      </div>
+    </header>
+
+    <nav class="v9-tabs">
+      <button class="v9-tab v9-tab-active" data-tab="matches">Partidos</button>
+      <button class="v9-tab" data-tab="ranking">Ranking de valor</button>
+      <button class="v9-tab" data-tab="history">Historial</button>
+    </nav>
+
+    <section id="matchesPanel" class="v9-tab-panel v9-tab-panel-active">
+      <div class="v9-layout">
+        <aside class="v9-card v9-left">
+          <div class="v9-panel-head">
+            <div>
+              <h2>Partidos</h2>
+              <p class="v9-panel-sub">Selecciona un partido para ver el análisis completo.</p>
+            </div>
+            <input id="searchInput" class="v9-search" type="search" placeholder="Buscar equipo...">
+          </div>
+          <div id="matchesList" class="v9-match-list"></div>
+        </aside>
+
+        <section class="v9-card v9-right">
+          <div id="emptyState" class="v9-empty">
+            <h2>Selecciona un partido</h2>
+            <p>Haz clic en <strong>Analizar</strong> para obtener la predicción, los mercados con valor y la distribución de probabilidades.</p>
+          </div>
+
+          <div id="resultContent" class="v9-hidden">
+            <p class="v9-kicker">Análisis del partido</p>
+            <h2 id="matchTitle" class="v9-result-title"></h2>
+            <p id="summaryText" class="v9-summary"></p>
+
+            <div class="v9-metrics">
+              <article id="predictionCard" class="v9-mini-card">
+                <span>Pronóstico más probable</span>
+                <strong id="bestPrediction"></strong>
+                <small id="bestPredictionMeta"></small>
+              </article>
+
+              <article class="v9-mini-card">
+                <span>Marcador más probable</span>
+                <strong id="bestScore"></strong>
+                <small id="bestScoreMeta"></small>
+              </article>
+            </div>
+
+            <div class="v9-section-block">
+              <div class="v9-section-head">
+                <h3>Recomendaciones con valor</h3>
+                <span class="v9-legend">
+                  <span class="v9-dot v9-dot-high"></span> Alta
+                  <span class="v9-dot v9-dot-mid"></span> Media
+                  <span class="v9-dot v9-dot-low"></span> Baja
+                </span>
+              </div>
+              <div id="recommendations" class="v9-recommendations"></div>
+            </div>
+
+            <div class="v9-section-block">
+              <h3>Probabilidades principales</h3>
+              <div id="probabilities" class="v9-probabilities"></div>
+            </div>
+
+            <p class="v9-warning">Aviso: modelo estadístico orientativo. No garantiza aciertos ni beneficios.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="rankingPanel" class="v9-tab-panel">
+      <div class="v9-card v9-full">
+        <div class="v9-panel-head">
+          <div>
+            <h2>Ranking de valor</h2>
+            <p class="v9-panel-sub">Mercados ordenados por valor esperado para los partidos disponibles.</p>
+          </div>
+          <button id="rankingBtn" class="v9-btn v9-btn-primary">Actualizar ranking</button>
+        </div>
+        <div id="rankingList" class="v9-ranking-list"></div>
+      </div>
+    </section>
+
+    <section id="historyPanel" class="v9-tab-panel">
+      <div class="v9-card v9-full">
+        <div class="v9-panel-head">
+          <div>
+            <h2>Historial</h2>
+            <p class="v9-panel-sub">Últimos análisis guardados localmente en este navegador.</p>
+          </div>
+          <button id="clearHistoryBtn" class="v9-btn v9-btn-secondary">Borrar historial</button>
+        </div>
+        <div id="historyList" class="v9-ranking-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/v9.js?v=9"></script>
+</body>
+</html>

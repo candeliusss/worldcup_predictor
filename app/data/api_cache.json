@@ -1,0 +1,290 @@
+{
+  "78d797220466532ed663ea7111d036a505af4b9c9f6105d806c16a77dbe6ecfa": {
+    "path": "/fixtures",
+    "params": {
+      "date": "2026-06-22",
+      "league": 1,
+      "season": 2026
+    },
+    "saved_at": "2026-06-22T22:09:30.073769Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "date": "2026-06-22",
+        "league": "1",
+        "season": "2026"
+      },
+      "errors": {
+        "plan": "Free plans do not have access to this season, try from 2022 to 2024."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "65df21d64a93c6d79a511f29be75f39d951f8947c4081e84b19b7283b2f66cff": {
+    "path": "/fixtures",
+    "params": {
+      "date": "2026-06-22"
+    },
+    "saved_at": "2026-06-22T22:09:30.668941Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "date": "2026-06-22"
+      },
+      "errors": {
+        "requests": "You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "9fb756e02d3e8de352a8e1d6034050ecd971d3cb05d7fbd01bee7ccecefacd27": {
+    "path": "/fixtures",
+    "params": {
+      "league": 1,
+      "season": 2026
+    },
+    "saved_at": "2026-06-22T22:09:31.672472Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "league": "1",
+        "season": "2026"
+      },
+      "errors": {
+        "plan": "Free plans do not have access to this season, try from 2022 to 2024."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "18884738559f2394430f5ff478a34ab565ff95550da6181e813d1ab54d48d3a6": {
+    "path": "/fixtures",
+    "params": {
+      "team": 2,
+      "last": 18
+    },
+    "saved_at": "2026-06-22T22:09:37.689795Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "team": "2",
+        "last": "18"
+      },
+      "errors": {
+        "plan": "Free plans do not have access to the Last parameter."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "6a374517b3ac3d535b74c1a983a3bee710b2445043f405e4a32e8a63f5a345a4": {
+    "path": "/fixtures",
+    "params": {
+      "team": 2,
+      "last": 36
+    },
+    "saved_at": "2026-06-22T22:09:38.220161Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "team": "2",
+        "last": "36"
+      },
+      "errors": {
+        "plan": "Free plans do not have access to the Last parameter."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "7fefa36f8acf0bada5c01f279b47973fb00779e1108b3a685996713f4cc1c08e": {
+    "path": "/fixtures",
+    "params": {
+      "team": 2,
+      "season": 2026
+    },
+    "saved_at": "2026-06-22T22:09:39.021534Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "team": "2",
+        "season": "2026"
+      },
+      "errors": {
+        "plan": "Free plans do not have access to this season, try from 2022 to 2024."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "fe18e241136b759f25bb7fc277e59adef0eb723c2eb351d8086c37c8a27d6bde": {
+    "path": "/fixtures",
+    "params": {
+      "team": 2,
+      "season": 2025
+    },
+    "saved_at": "2026-06-22T22:09:39.519967Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "team": "2",
+        "season": "2025"
+      },
+      "errors": {
+        "plan": "Free plans do not have access to this season, try from 2022 to 2024."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "c625eeafb024cd1333c3f289328d6f35db6046d336331426ed47671d1a9cda8e": {
+    "path": "/fixtures",
+    "params": {
+      "team": 2,
+      "season": 2024
+    },
+    "saved_at": "2026-06-22T22:09:40.195191Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "team": "2",
+        "season": "2024"
+      },
+      "errors": {
+        "requests": "You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "f9dc05500ccf15cbf22756c428d3196ffb6c7de381444a80d18c0241d2d1d539": {
+    "path": "/fixtures",
+    "params": {
+      "team": 2,
+      "season": 2023
+    },
+    "saved_at": "2026-06-22T22:09:40.912328Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "team": "2",
+        "season": "2023"
+      },
+      "errors": {
+        "requests": "You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "d3fe611f952ec035326a360882149fdc8552051ab53261b159e9a8ddca5a6c0b": {
+    "path": "/fixtures",
+    "params": {
+      "team": 2,
+      "season": 2022
+    },
+    "saved_at": "2026-06-22T22:09:41.726882Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "team": "2",
+        "season": "2022"
+      },
+      "errors": {
+        "requests": "You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "a457b1d1d72a083dde1ab1b0f2501fd1d82fbd6b3fdc0acc2b585970757077c3": {
+    "path": "/fixtures",
+    "params": {
+      "date": "2026-06-23",
+      "league": 1,
+      "season": 2026
+    },
+    "saved_at": "2026-06-22T22:29:01.698211Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "date": "2026-06-23",
+        "league": "1",
+        "season": "2026"
+      },
+      "errors": {
+        "plan": "Free plans do not have access to this season, try from 2022 to 2024."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  },
+  "7ef878b557125df7df1318c76f0845624bee250b28962f1f57b042c8cd03fe03": {
+    "path": "/fixtures",
+    "params": {
+      "date": "2026-06-23"
+    },
+    "saved_at": "2026-06-22T22:29:02.868363Z",
+    "payload": {
+      "get": "fixtures",
+      "parameters": {
+        "date": "2026-06-23"
+      },
+      "errors": {
+        "requests": "You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan."
+      },
+      "results": 0,
+      "paging": {
+        "current": 1,
+        "total": 1
+      },
+      "response": []
+    }
+  }
+}

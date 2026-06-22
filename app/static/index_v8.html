@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mundial Betting App v8</title>
+  <link rel="stylesheet" href="/static/v8.css?v=8">
+</head>
+<body>
+  <main class="v8-shell">
+    <header class="v8-hero">
+      <div>
+        <p class="v8-kicker">Mundial Betting App v8</p>
+        <h1>Predicciones con banderas reales</h1>
+        <p class="v8-subtitle">Selecciona un partido, mira la recomendación directa y consulta el ranking de valor.</p>
+      </div>
+      <button id="refreshBtn" class="v8-btn v8-btn-primary">Actualizar</button>
+    </header>
+
+    <section class="v8-status-grid">
+      <article class="v8-status">
+        <span>Estado</span>
+        <strong id="statusText">Cargando...</strong>
+      </article>
+      <article class="v8-status">
+        <span>Fuente</span>
+        <strong id="sourceText">—</strong>
+      </article>
+      <article class="v8-status">
+        <span>EV mínimo</span>
+        <strong id="evText">—</strong>
+      </article>
+    </section>
+
+    <nav class="v8-tabs">
+      <button class="v8-tab v8-tab-active" data-tab="matches">Partidos</button>
+      <button class="v8-tab" data-tab="ranking">Ranking de valor</button>
+      <button class="v8-tab" data-tab="history">Historial</button>
+    </nav>
+
+    <section id="matchesPanel" class="v8-tab-panel v8-tab-panel-active">
+      <div class="v8-layout">
+        <aside class="v8-card v8-left">
+          <div class="v8-panel-head">
+            <h2>Partidos</h2>
+            <input id="searchInput" class="v8-search" type="search" placeholder="Buscar equipo...">
+          </div>
+          <div id="matchesList" class="v8-match-list"></div>
+        </aside>
+
+        <section class="v8-card v8-right">
+          <div id="emptyState" class="v8-empty">
+            <h2>Selecciona un partido</h2>
+            <p>Clica en “Analizar” y te diré directamente qué opción ve mejor el modelo.</p>
+          </div>
+
+          <div id="resultContent" class="v8-hidden">
+            <p class="v8-kicker">Resultado del modelo</p>
+            <h2 id="matchTitle" class="v8-result-title"></h2>
+            <p id="summaryText" class="v8-summary"></p>
+
+            <div class="v8-metrics">
+              <article class="v8-mini-card">
+                <span>Pronóstico más probable</span>
+                <strong id="bestPrediction"></strong>
+                <small id="bestPredictionMeta"></small>
+              </article>
+
+              <article class="v8-mini-card">
+                <span>Marcador más probable</span>
+                <strong id="bestScore"></strong>
+                <small id="bestScoreMeta"></small>
+              </article>
+            </div>
+
+            <h3>Recomendaciones con valor</h3>
+            <div id="recommendations" class="v8-recommendations"></div>
+
+            <h3>Probabilidades principales</h3>
+            <div id="probabilities" class="v8-probabilities"></div>
+
+            <p class="v8-warning">Modelo estadístico básico. No garantiza aciertos ni beneficios.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="rankingPanel" class="v8-tab-panel">
+      <div class="v8-card v8-full">
+        <div class="v8-panel-head">
+          <div>
+            <p class="v8-kicker">Ranking automático</p>
+            <h2>Mejores oportunidades</h2>
+            <p class="v8-subtitle v8-small">Ordenado por valor esperado.</p>
+          </div>
+          <button id="rankingBtn" class="v8-btn v8-btn-primary">Actualizar ranking</button>
+        </div>
+        <div id="rankingList" class="v8-ranking-list"></div>
+      </div>
+    </section>
+
+    <section id="historyPanel" class="v8-tab-panel">
+      <div class="v8-card v8-full">
+        <div class="v8-panel-head">
+          <div>
+            <p class="v8-kicker">Historial local</p>
+            <h2>Últimos análisis</h2>
+            <p class="v8-subtitle v8-small">Se guarda solo en tu navegador.</p>
+          </div>
+          <button id="clearHistoryBtn" class="v8-btn v8-btn-secondary">Borrar historial</button>
+        </div>
+        <div id="historyList" class="v8-ranking-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/v8.js?v=8"></script>
+</body>
+</html>

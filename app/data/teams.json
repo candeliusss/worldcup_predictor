@@ -1,0 +1,628 @@
+{
+  "mexico": {
+    "name": "Mexico",
+    "code": "MEX",
+    "group": "A",
+    "elo": 1810,
+    "flag": "🇲🇽",
+    "aliases": [
+      "México",
+      "Mexico",
+      "MEX"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "south africa": {
+    "name": "South Africa",
+    "code": "RSA",
+    "group": "A",
+    "elo": 1540,
+    "flag": "🇿🇦",
+    "aliases": [
+      "Sudáfrica",
+      "South Africa",
+      "RSA"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "south korea": {
+    "name": "South Korea",
+    "code": "KOR",
+    "group": "A",
+    "elo": 1760,
+    "flag": "🇰🇷",
+    "aliases": [
+      "Corea del Sur",
+      "South Korea",
+      "Korea Republic",
+      "KOR"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "czechia": {
+    "name": "Czechia",
+    "code": "CZE",
+    "group": "A",
+    "elo": 1720,
+    "flag": "🇨🇿",
+    "aliases": [
+      "Chequia",
+      "Czechia",
+      "Czech Republic",
+      "CZE"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "canada": {
+    "name": "Canada",
+    "code": "CAN",
+    "group": "B",
+    "elo": 1626,
+    "flag": "🇨🇦",
+    "aliases": [
+      "Canadá",
+      "Canada",
+      "CAN"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "bosnia and herzegovina": {
+    "name": "Bosnia and Herzegovina",
+    "code": "BIH",
+    "group": "B",
+    "elo": 1610,
+    "flag": "🇧🇦",
+    "aliases": [
+      "Bosnia",
+      "Bosnia and Herzegovina",
+      "BIH"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "qatar": {
+    "name": "Qatar",
+    "code": "QAT",
+    "group": "B",
+    "elo": 1540,
+    "flag": "🇶🇦",
+    "aliases": [
+      "Catar",
+      "Qatar",
+      "QAT"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "switzerland": {
+    "name": "Switzerland",
+    "code": "SUI",
+    "group": "B",
+    "elo": 1770,
+    "flag": "🇨🇭",
+    "aliases": [
+      "Suiza",
+      "Switzerland",
+      "SUI"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "brazil": {
+    "name": "Brazil",
+    "code": "BRA",
+    "group": "C",
+    "elo": 1986,
+    "flag": "🇧🇷",
+    "aliases": [
+      "Brasil",
+      "Brazil",
+      "BRA"
+    ],
+    "elo_source": "World Football Elo / international-football snapshot, Jun 2026"
+  },
+  "morocco": {
+    "name": "Morocco",
+    "code": "MAR",
+    "group": "C",
+    "elo": 1780,
+    "flag": "🇲🇦",
+    "aliases": [
+      "Marruecos",
+      "Morocco",
+      "MAR"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "haiti": {
+    "name": "Haiti",
+    "code": "HTI",
+    "group": "C",
+    "elo": 1510,
+    "flag": "🇭🇹",
+    "aliases": [
+      "Haití",
+      "Haiti",
+      "HTI"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "scotland": {
+    "name": "Scotland",
+    "code": "SCO",
+    "group": "C",
+    "elo": 1690,
+    "flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+    "aliases": [
+      "Escocia",
+      "Scotland",
+      "SCO"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "united states": {
+    "name": "United States",
+    "code": "USA",
+    "group": "D",
+    "elo": 1726,
+    "flag": "🇺🇸",
+    "aliases": [
+      "Estados Unidos",
+      "United States",
+      "USA",
+      "EEUU",
+      "EE.UU."
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "paraguay": {
+    "name": "Paraguay",
+    "code": "PAR",
+    "group": "D",
+    "elo": 1720,
+    "flag": "🇵🇾",
+    "aliases": [
+      "Paraguay",
+      "PAR"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "australia": {
+    "name": "Australia",
+    "code": "AUS",
+    "group": "D",
+    "elo": 1740,
+    "flag": "🇦🇺",
+    "aliases": [
+      "Australia",
+      "AUS"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "turkey": {
+    "name": "Turkey",
+    "code": "TUR",
+    "group": "D",
+    "elo": 1816,
+    "flag": "🇹🇷",
+    "aliases": [
+      "Turquía",
+      "Turkey",
+      "Türkiye",
+      "TUR"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "germany": {
+    "name": "Germany",
+    "code": "GER",
+    "group": "E",
+    "elo": 1954,
+    "flag": "🇩🇪",
+    "aliases": [
+      "Alemania",
+      "Germany",
+      "GER"
+    ],
+    "elo_source": "World Football Elo / international-football snapshot, Jun 2026"
+  },
+  "curacao": {
+    "name": "Curacao",
+    "code": "CUW",
+    "group": "E",
+    "elo": 1490,
+    "flag": "🇨🇼",
+    "aliases": [
+      "Curazao",
+      "Curaçao",
+      "Curacao",
+      "CUW"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "ivory coast": {
+    "name": "Ivory Coast",
+    "code": "CIV",
+    "group": "E",
+    "elo": 1740,
+    "flag": "🇨🇮",
+    "aliases": [
+      "Costa de Marfil",
+      "Ivory Coast",
+      "Côte d'Ivoire",
+      "CIV"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "ecuador": {
+    "name": "Ecuador",
+    "code": "ECU",
+    "group": "E",
+    "elo": 1938,
+    "flag": "🇪🇨",
+    "aliases": [
+      "Ecuador",
+      "ECU"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "netherlands": {
+    "name": "Netherlands",
+    "code": "NED",
+    "group": "F",
+    "elo": 1972,
+    "flag": "🇳🇱",
+    "aliases": [
+      "Países Bajos",
+      "Paises Bajos",
+      "Holanda",
+      "Netherlands",
+      "NED"
+    ],
+    "elo_source": "World Football Elo / international-football snapshot, Jun 2026"
+  },
+  "japan": {
+    "name": "Japan",
+    "code": "JPN",
+    "group": "F",
+    "elo": 1810,
+    "flag": "🇯🇵",
+    "aliases": [
+      "Japón",
+      "Japan",
+      "JPN"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "sweden": {
+    "name": "Sweden",
+    "code": "SWE",
+    "group": "F",
+    "elo": 1750,
+    "flag": "🇸🇪",
+    "aliases": [
+      "Suecia",
+      "Sweden",
+      "SWE"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "tunisia": {
+    "name": "Tunisia",
+    "code": "TUN",
+    "group": "F",
+    "elo": 1680,
+    "flag": "🇹🇳",
+    "aliases": [
+      "Túnez",
+      "Tunisia",
+      "TUN"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "belgium": {
+    "name": "Belgium",
+    "code": "BEL",
+    "group": "G",
+    "elo": 1850,
+    "flag": "🇧🇪",
+    "aliases": [
+      "Bélgica",
+      "Belgium",
+      "BEL"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "egypt": {
+    "name": "Egypt",
+    "code": "EGY",
+    "group": "G",
+    "elo": 1680,
+    "flag": "🇪🇬",
+    "aliases": [
+      "Egipto",
+      "Egypt",
+      "EGY"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "iran": {
+    "name": "Iran",
+    "code": "IRI",
+    "group": "G",
+    "elo": 1740,
+    "flag": "🇮🇷",
+    "aliases": [
+      "Irán",
+      "Iran",
+      "IRI"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "new zealand": {
+    "name": "New Zealand",
+    "code": "NZL",
+    "group": "G",
+    "elo": 1560,
+    "flag": "🇳🇿",
+    "aliases": [
+      "Nueva Zelanda",
+      "New Zealand",
+      "NZL"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "spain": {
+    "name": "Spain",
+    "code": "ESP",
+    "group": "H",
+    "elo": 2129,
+    "flag": "🇪🇸",
+    "aliases": [
+      "España",
+      "Spain",
+      "ESP"
+    ],
+    "elo_source": "World Football Elo / international-football snapshot, Jun 2026"
+  },
+  "cape verde": {
+    "name": "Cape Verde",
+    "code": "CPV",
+    "group": "H",
+    "elo": 1578,
+    "flag": "🇨🇻",
+    "aliases": [
+      "Cabo Verde",
+      "Cape Verde",
+      "CPV"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "saudi arabia": {
+    "name": "Saudi Arabia",
+    "code": "KSA",
+    "group": "H",
+    "elo": 1600,
+    "flag": "🇸🇦",
+    "aliases": [
+      "Arabia Saudí",
+      "Arabia Saudi",
+      "Saudi Arabia",
+      "KSA"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "uruguay": {
+    "name": "Uruguay",
+    "code": "URU",
+    "group": "H",
+    "elo": 1850,
+    "flag": "🇺🇾",
+    "aliases": [
+      "Uruguay",
+      "URU"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "france": {
+    "name": "France",
+    "code": "FRA",
+    "group": "I",
+    "elo": 2084,
+    "flag": "🇫🇷",
+    "aliases": [
+      "Francia",
+      "France",
+      "FRA"
+    ],
+    "elo_source": "World Football Elo / international-football snapshot, Jun 2026"
+  },
+  "senegal": {
+    "name": "Senegal",
+    "code": "SEN",
+    "group": "I",
+    "elo": 1785,
+    "flag": "🇸🇳",
+    "aliases": [
+      "Senegal",
+      "SEN"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "iraq": {
+    "name": "Iraq",
+    "code": "IRQ",
+    "group": "I",
+    "elo": 1650,
+    "flag": "🇮🇶",
+    "aliases": [
+      "Irak",
+      "Iraq",
+      "IRQ"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "norway": {
+    "name": "Norway",
+    "code": "NOR",
+    "group": "I",
+    "elo": 1929,
+    "flag": "🇳🇴",
+    "aliases": [
+      "Noruega",
+      "Norway",
+      "NOR"
+    ],
+    "elo_source": "World Football Elo / international-football snapshot, Jun 2026"
+  },
+  "argentina": {
+    "name": "Argentina",
+    "code": "ARG",
+    "group": "J",
+    "elo": 2128,
+    "flag": "🇦🇷",
+    "aliases": [
+      "Argentina",
+      "ARG"
+    ],
+    "elo_source": "World Football Elo / international-football snapshot, Jun 2026"
+  },
+  "algeria": {
+    "name": "Algeria",
+    "code": "DZA",
+    "group": "J",
+    "elo": 1760,
+    "flag": "🇩🇿",
+    "aliases": [
+      "Argelia",
+      "Algeria",
+      "DZA"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "austria": {
+    "name": "Austria",
+    "code": "AUT",
+    "group": "J",
+    "elo": 1830,
+    "flag": "🇦🇹",
+    "aliases": [
+      "Austria",
+      "AUT"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "jordan": {
+    "name": "Jordan",
+    "code": "JOR",
+    "group": "J",
+    "elo": 1580,
+    "flag": "🇯🇴",
+    "aliases": [
+      "Jordania",
+      "Jordan",
+      "JOR"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "portugal": {
+    "name": "Portugal",
+    "code": "POR",
+    "group": "K",
+    "elo": 1967,
+    "flag": "🇵🇹",
+    "aliases": [
+      "Portugal",
+      "POR"
+    ],
+    "elo_source": "World Football Elo / international-football snapshot, Jun 2026"
+  },
+  "dr congo": {
+    "name": "DR Congo",
+    "code": "COD",
+    "group": "K",
+    "elo": 1680,
+    "flag": "🇨🇩",
+    "aliases": [
+      "RD Congo",
+      "República Democrática del Congo",
+      "DR Congo",
+      "Democratic Republic of Congo",
+      "COD"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "uzbekistan": {
+    "name": "Uzbekistan",
+    "code": "UZB",
+    "group": "K",
+    "elo": 1660,
+    "flag": "🇺🇿",
+    "aliases": [
+      "Uzbekistán",
+      "Uzbekistan",
+      "UZB"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "colombia": {
+    "name": "Colombia",
+    "code": "COL",
+    "group": "K",
+    "elo": 1998,
+    "flag": "🇨🇴",
+    "aliases": [
+      "Colombia",
+      "COL"
+    ],
+    "elo_source": "World Football Elo / international-football snapshot, Jun 2026"
+  },
+  "england": {
+    "name": "England",
+    "code": "ENG",
+    "group": "L",
+    "elo": 2055,
+    "flag": "🏴",
+    "aliases": [
+      "Inglaterra",
+      "England",
+      "ENG"
+    ],
+    "elo_source": "World Football Elo / international-football snapshot, Jun 2026"
+  },
+  "croatia": {
+    "name": "Croatia",
+    "code": "CRO",
+    "group": "L",
+    "elo": 1800,
+    "flag": "🇭🇷",
+    "aliases": [
+      "Croacia",
+      "Croatia",
+      "CRO"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "ghana": {
+    "name": "Ghana",
+    "code": "GHA",
+    "group": "L",
+    "elo": 1570,
+    "flag": "🇬🇭",
+    "aliases": [
+      "Ghana",
+      "GHA"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  },
+  "panama": {
+    "name": "Panama",
+    "code": "PAN",
+    "group": "L",
+    "elo": 1590,
+    "flag": "🇵🇦",
+    "aliases": [
+      "Panamá",
+      "Panama",
+      "PAN"
+    ],
+    "elo_source": "fallback_seed_2026_06"
+  }
+}

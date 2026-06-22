@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Cup Predictor</title>
+  <link rel="stylesheet" href="/static/v22.css?v=22">
+</head>
+<body>
+  <main class="mi-shell">
+    <header class="mi-topbar">
+      <div class="mi-logo">WCP</div>
+      <div>
+        <p class="mi-brand">WORLD CUP PREDICTOR</p>
+        <h1>Match Insights</h1>
+        <span>Predicción de mercados por partido</span>
+      </div>
+    </header>
+
+    <section class="mi-layout">
+      <aside class="mi-match-picker">
+        <div class="mi-picker-head">
+          <div>
+            <h2>Partidos</h2>
+            <p>Selecciona un partido para ver el análisis.</p>
+          </div>
+          <input id="searchInput" type="search" placeholder="Buscar...">
+        </div>
+        <div id="matchesList" class="mi-match-list"></div>
+      </aside>
+
+      <section class="mi-phone">
+        <div id="emptyState" class="mi-empty">
+          <h2>Selecciona un partido</h2>
+          <p>Las estadísticas predictivas aparecerán automáticamente.</p>
+        </div>
+
+        <div id="analysisView" class="mi-hidden">
+          <section class="mi-match-hero">
+            <div class="mi-team">
+              <div id="homeFlag" class="mi-flag"></div>
+              <strong id="homeName">Local</strong>
+              <span>Local</span>
+              <div id="homeForm" class="mi-form"></div>
+            </div>
+
+            <div class="mi-vs">VS</div>
+
+            <div class="mi-team">
+              <div id="awayFlag" class="mi-flag"></div>
+              <strong id="awayName">Visitante</strong>
+              <span>Visitante</span>
+              <div id="awayForm" class="mi-form"></div>
+            </div>
+
+            <p id="matchDate" class="mi-source-note"></p>
+          </section>
+
+          <section class="mi-main-pick">
+            <span>Pronóstico principal</span>
+            <strong id="mainPick">Calculando...</strong>
+            <p id="mainPickText"></p>
+          </section>
+
+          <section id="tablesContainer" class="mi-tables"></section>
+
+          <section id="playerMarkets" class="mi-card mi-hidden">
+            <h2>Remates de jugador</h2>
+            <div id="playerRows"></div>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/v22.js?v=22"></script>
+</body>
+</html>

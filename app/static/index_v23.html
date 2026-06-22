@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Cup Predictor</title>
+  <meta name="theme-color" content="#06282c">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="WCP">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/static/icons/icon-180.png">
+  <link rel="stylesheet" href="/static/v23.css?v=23">
+</head>
+<body>
+  <main class="mi-shell">
+    <header class="mi-topbar">
+      <div class="mi-logo">WCP</div>
+      <div>
+        <p class="mi-brand">WORLD CUP PREDICTOR</p>
+        <h1>Match Insights</h1>
+        <span>Predicción de mercados por partido · App instalable</span>
+      </div>
+    </header>
+
+    <section class="mi-layout">
+      <aside class="mi-match-picker">
+        <div class="mi-picker-head">
+          <div>
+            <h2>Partidos</h2>
+            <p>Selecciona un partido para ver el análisis.</p>
+          </div>
+          <input id="searchInput" type="search" placeholder="Buscar...">
+        </div>
+        <div id="matchesList" class="mi-match-list"></div>
+      </aside>
+
+      <section class="mi-phone">
+        <div id="emptyState" class="mi-empty">
+          <h2>Selecciona un partido</h2>
+          <p>Las estadísticas predictivas aparecerán automáticamente.</p>
+        </div>
+
+        <div id="analysisView" class="mi-hidden">
+          <section class="mi-match-hero">
+            <div class="mi-team">
+              <div id="homeFlag" class="mi-flag"></div>
+              <strong id="homeName">Local</strong>
+              <span>Local</span>
+              <div id="homeForm" class="mi-form"></div>
+            </div>
+
+            <div class="mi-vs">VS</div>
+
+            <div class="mi-team">
+              <div id="awayFlag" class="mi-flag"></div>
+              <strong id="awayName">Visitante</strong>
+              <span>Visitante</span>
+              <div id="awayForm" class="mi-form"></div>
+            </div>
+
+            <p id="matchDate" class="mi-source-note"></p>
+          </section>
+
+          <section class="mi-main-pick">
+            <span>Pronóstico principal</span>
+            <strong id="mainPick">Calculando...</strong>
+            <p id="mainPickText"></p>
+          </section>
+
+          <section id="tablesContainer" class="mi-tables"></section>
+
+          <section id="playerMarkets" class="mi-card mi-hidden">
+            <h2>Remates de jugador</h2>
+            <div id="playerRows"></div>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/v23.js?v=23"></script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+const matchesList = document.getElementById("matchesList");
+const refreshBtn = document.getElementById("refreshBtn");
+const rankingBtn = document.getElementById("rankingBtn");
+const searchInput = document.getElementById("searchInput");
+const groupFilter = document.getElementById("groupFilter");
+const confidenceFilter = document.getElementById("confidenceFilter");
+const marketFilter = document.getElementById("marketFilter");
+
+const matchesCount = document.getElementById("matchesCount");
+const valueCount = document.getElementById("valueCount");
+const bestEv = document.getElementById("bestEv");
+
+const emptyState = document.getElementById("emptyState");
+const resultContent = document.getElementById("resultContent");
+const matchTitle = document.getElementById("matchTitle");
+const summaryText = document.getElementById("summaryText");
+const bestPrediction = document.getElementById("bestPrediction");
+const bestPredictionMeta = document.getElementById("bestPredictionMeta");
+const bestScore = document.getElementById("bestScore");
+const bestScoreMeta = document.getElementById("bestScoreMeta");
+const predictionCard = document.getElementById("predictionCard");
+const recommendations = document.getElementById("recommendations");
+const probabilities = document.getElementById("probabilities");
+const modelMetrics = document.getElementById("modelMetrics");
+const rankingList = document.getElementById("rankingList");
+const historyList = document.getElementById("historyList");
+const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+let currentMatches = [];
+let currentRanking = [];
+let teamsByName = {};
+
+const fifaToFlagCode = {
+  ARG: "ar", AUT: "at", FRA: "fr", IRQ: "iq", NOR: "no", SEN: "sn",
+  POR: "pt", UZB: "uz", ENG: "gb-eng", GHA: "gh", PAN: "pa", CRO: "hr",
+  COL: "co", COD: "cd", JOR: "jo", DZA: "dz", SUI: "ch", CAN: "ca",
+  BIH: "ba", QAT: "qa", SCO: "gb-sct", BRA: "br", MAR: "ma", HTI: "ht",
+  CZE: "cz", MEX: "mx", RSA: "za", KOR: "kr", ECU: "ec", GER: "de",
+  CUW: "cw", CIV: "ci", TUN: "tn", NED: "nl", JPN: "jp", SWE: "se",
+  TUR: "tr", USA: "us", PAR: "py", AUS: "au", URU: "uy", ESP: "es",
+  CPV: "cv", KSA: "sa", BEL: "be", EGY: "eg", IRI: "ir", NZL: "nz"
+};
+
+function flagHtml(code) {
+  const clean = String(code || "").toUpperCase();
+  const flagCode = fifaToFlagCode[clean];
+
+  if (!flagCode) {
+    return `<span class="wcp-flag-fallback">${clean.slice(0, 2)}</span>`;
+  }
+
+  return `
+    <img
+      class="wcp-flag-img"
+      src="https://flagcdn.com/w80/${flagCode}.png"
+      alt="${clean}"
+      loading="lazy"
+      onerror="this.replaceWith(Object.assign(document.createElement('span'), {className: 'wcp-flag-fallback', textContent: '${clean.slice(0, 2)}'}))"
+    >
+  `;
+}
+
+function fmtDate(value) {
+  if (!value) return "Horario no disponible";
+  try {
+    return new Intl.DateTimeFormat("es-ES", {
+      dateStyle: "medium",
+      timeStyle: "short"
+    }).format(new Date(value));
+  } catch {
+    return value;
+  }
+}
+
+function oddsPills(odds) {
+  if (!odds) return `<span class="wcp-pill">Sin cuotas</span>`;
+
+  const labels = [
+    ["team_a_win", "1"],
+    ["draw", "X"],
+    ["team_b_win", "2"],
+    ["over_25", "Over 2.5"],
+    ["under_25", "Under 2.5"]
+  ];
+
+  return labels
+    .filter(([key]) => odds[key])
+    .map(([key, label]) => `<span class="wcp-pill">${label}: ${odds[key]}</span>`)
+    .join("");
+}
+
+function getProbLevelClass(prob) {
+  if (prob >= 70) return "wcp-level-high";
+  if (prob >= 55) return "wcp-level-mid";
+  return "wcp-level-low";
+}
+
+function getBarClass(prob) {
+  if (prob >= 70) return "wcp-bar-high";
+  if (prob >= 55) return "wcp-bar-mid";
+  return "wcp-bar-low";
+}
+
+function getGroupForMatch(match) {
+  const a = teamsByName[match.team_a]?.group;
+  const b = teamsByName[match.team_b]?.group;
+  return a && a === b ? a : (a || b || "");
+}
+
+function renderGroupOptions(teams) {
+  const groups = [...new Set(teams.map(team => team.group).filter(Boolean))].sort();
+  groupFilter.innerHTML = `<option value="">Todos los grupos</option>` + groups.map(group =>
+    `<option value="${group}">Grupo ${group}</option>`
+  ).join("");
+}
+
+function renderMatches(matches) {
+  const query = searchInput.value.trim().toLowerCase();
+  const group = groupFilter.value;
+
+  const filtered = matches.filter(match => {
+    const textOk = `${match.team_a} ${match.team_b} ${match.team_a_code} ${match.team_b_code}`.toLowerCase().includes(query);
+    const groupOk = !group || getGroupForMatch(match) === group;
+    return textOk && groupOk;
+  });
+
+  matchesCount.textContent = matches.length;
+
+  if (!filtered.length) {
+    matchesList.innerHTML = `<div class="wcp-error">No hay partidos para esa búsqueda o filtro.</div>`;
+    return;
+  }
+
+  matchesList.innerHTML = filtered.map(match => {
+    const group = getGroupForMatch(match);
+    return `
+      <article class="wcp-match-item">
+        <div class="wcp-match-title-row">
+          ${flagHtml(match.team_a_code)}
+          <span class="wcp-team-name left">${match.team_a}</span>
+          <span class="wcp-vs-text">VS</span>
+          <span class="wcp-team-name right">${match.team_b}</span>
+          ${flagHtml(match.team_b_code)}
+        </div>
+
+        <div class="wcp-match-meta">
+          ${group ? `Grupo ${group} · ` : ""}${match.team_a_code} - ${match.team_b_code} · ${fmtDate(match.commence_time)}
+        </div>
+
+        <div class="wcp-odds-row">
+          ${oddsPills(match.odds)}
+        </div>
+
+        <div class="wcp-match-bottom">
+          <button class="wcp-btn wcp-btn-secondary" onclick="analyzeMatch('${match.id}')">Analizar</button>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+async function loadTeams() {
+  const response = await fetch("/api/teams");
+  const teams = await response.json();
+
+  teamsByName = {};
+  teams.forEach(team => {
+    teamsByName[team.name] = team;
+  });
+
+  renderGroupOptions(teams);
+}
+
+async function loadMatches() {
+  matchesList.innerHTML = `<div class="wcp-match-item">Cargando partidos...</div>`;
+
+  await loadTeams();
+
+  const response = await fetch("/api/matches");
+  const data = await response.json();
+
+  currentMatches = data.matches || [];
+  renderMatches(currentMatches);
+  loadRanking(false);
+}
+
+async function analyzeMatch(id) {
+  const match = currentMatches.find(item => item.id === id);
+  if (!match) return;
+
+  document.querySelector('[data-tab="matches"]').click();
+
+  emptyState.classList.add("wcp-hidden");
+  resultContent.classList.remove("wcp-hidden");
+
+  matchTitle.innerHTML = `${flagHtml(match.team_a_code)} ${match.team_a} vs ${match.team_b} ${flagHtml(match.team_b_code)}`;
+  summaryText.textContent = "Analizando partido...";
+  recommendations.innerHTML = "";
+  probabilities.innerHTML = "";
+  modelMetrics.innerHTML = "";
+
+  const response = await fetch("/api/analyze-match", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      team_a: match.team_a,
+      team_b: match.team_b,
+      odds: match.odds,
+      use_live_odds: true
+    })
+  });
+
+  if (!response.ok) {
+    const error = await response.text();
+    summaryText.innerHTML = `<span class="wcp-error">Error analizando: ${error}</span>`;
+    return;
+  }
+
+  const data = await response.json();
+  renderResult(data, match);
+  saveHistory(data, match);
+}
+
+function renderResult(data, match) {
+  const short = data.short;
+  const full = data.full;
+
+  matchTitle.innerHTML = `${flagHtml(match.team_a_code)} ${short.partido} ${flagHtml(match.team_b_code)}`;
+  summaryText.textContent = short.resumen;
+
+  bestPrediction.textContent = short.pronostico_mas_probable.mercado;
+  bestPredictionMeta.textContent =
+    `${short.pronostico_mas_probable.probabilidad}% · cuota justa ${short.pronostico_mas_probable.cuota_justa}`;
+
+  bestScore.textContent = short.marcador_mas_probable.score;
+  bestScoreMeta.textContent = `${short.marcador_mas_probable.percentage}%`;
+
+  predictionCard.className = "wcp-mini-card " + getProbLevelClass(short.pronostico_mas_probable.probabilidad);
+
+  if (!short.recomendaciones.length) {
+    recommendations.innerHTML = `<div class="wcp-recommendation">No hay apuestas con valor claro según el filtro actual.</div>`;
+  } else {
+    recommendations.innerHTML = short.recomendaciones.map(rec => `
+      <article class="wcp-recommendation ${getProbLevelClass(rec.probabilidad_modelo)}">
+        <span>Opción con valor</span>
+        <strong>${rec.mercado}</strong>
+        <div class="wcp-rec-tags">
+          <span class="wcp-tag">Prob. <span class="wcp-probability-number">${rec.probabilidad_modelo}%</span></span>
+          <span class="wcp-tag">Cuota ${rec.cuota}</span>
+          <span class="wcp-tag">EV ${rec.valor_esperado}%</span>
+          <span class="wcp-tag">${rec.fuerza}</span>
+          <span class="wcp-tag">Confianza ${rec.confianza}</span>
+        </div>
+      </article>
+    `).join("");
+  }
+
+  const teamA = full.teams.team_a.name;
+  const teamB = full.teams.team_b.name;
+
+  const probLabels = {
+    team_a_win: `${teamA} gana`,
+    draw: "Empate",
+    team_b_win: `${teamB} gana`,
+    over_25: "Over 2.5 goles",
+    under_25: "Under 2.5 goles",
+    btts: "Ambos marcan"
+  };
+
+  probabilities.innerHTML = Object.entries(full.probabilities).map(([key, value]) => `
+    <div class="wcp-prob-row">
+      <div class="wcp-prob-head">
+        <span>${probLabels[key] || key}</span>
+        <strong class="wcp-probability-number">${value.percentage}%</strong>
+      </div>
+      <div class="wcp-bar">
+        <div class="wcp-bar-inner ${getBarClass(value.percentage)}" style="width:${Math.min(value.percentage, 100)}%"></div>
+      </div>
+    </div>
+  `).join("");
+
+  const expectedGoals = full.model.expected_goals;
+  const teamAGoals = expectedGoals[teamA];
+  const teamBGoals = expectedGoals[teamB];
+
+  modelMetrics.innerHTML = `
+    <article class="wcp-model-card">
+      <span>Goles esperados ${teamA}</span>
+      <strong>${teamAGoals}</strong>
+      <small>Estimación del modelo Poisson</small>
+    </article>
+    <article class="wcp-model-card">
+      <span>Goles esperados ${teamB}</span>
+      <strong>${teamBGoals}</strong>
+      <small>Estimación del modelo Poisson</small>
+    </article>
+    <article class="wcp-model-card">
+      <span>Fuerza Elo ${teamA}</span>
+      <strong>${full.teams.team_a.elo}</strong>
+      <small>${full.teams.team_a.code}</small>
+    </article>
+    <article class="wcp-model-card">
+      <span>Fuerza Elo ${teamB}</span>
+      <strong>${full.teams.team_b.elo}</strong>
+      <small>${full.teams.team_b.code}</small>
+    </article>
+  `;
+}
+
+function renderRanking() {
+  let rows = [...currentRanking];
+
+  const confidence = confidenceFilter.value;
+  const market = marketFilter.value;
+
+  if (confidence) {
+    rows = rows.filter(item => item.confianza === confidence);
+  }
+
+  if (market) {
+    rows = rows.filter(item => item.mercado.includes(market));
+  }
+
+  valueCount.textContent = currentRanking.length;
+  bestEv.textContent = currentRanking.length ? `+${currentRanking[0].valor_esperado}%` : "—";
+
+  if (!rows.length) {
+    rankingList.innerHTML = `<div class="wcp-error">No hay oportunidades que coincidan con los filtros.</div>`;
+    return;
+  }
+
+  rankingList.innerHTML = rows.map((item, index) => `
+    <article class="wcp-ranking-item ${getProbLevelClass(item.probabilidad_modelo)}">
+      <div class="wcp-rank-number">#${index + 1}</div>
+      <div class="wcp-ranking-main">
+        <strong>${flagHtml(item.team_a_code || "")} ${item.team_a} vs ${item.team_b} ${flagHtml(item.team_b_code || "")}</strong>
+        <p>${item.mercado} · Prob. <span class="wcp-probability-number">${item.probabilidad_modelo}%</span> · Cuota ${item.cuota} · ${fmtDate(item.commence_time)}</p>
+      </div>
+      <div class="wcp-ranking-value">
+        <div class="wcp-ev">+${item.valor_esperado}%</div>
+        <span class="wcp-tag">${item.fuerza}</span>
+      </div>
+    </article>
+  `).join("");
+}
+
+async function loadRanking(showLoading = true) {
+  if (showLoading) {
+    rankingList.innerHTML = `<div class="wcp-ranking-item">Calculando ranking...</div>`;
+  }
+
+  const response = await fetch("/api/value-ranking");
+  const data = await response.json();
+
+  currentRanking = data.ranking || [];
+  renderRanking();
+}
+
+function saveHistory(data, match) {
+  const history = JSON.parse(localStorage.getItem("predictionHistoryV10") || "[]");
+
+  history.unshift({
+    date: new Date().toISOString(),
+    match: data.short.partido,
+    code_a: match?.team_a_code || "",
+    code_b: match?.team_b_code || "",
+    resumen: data.short.resumen,
+    recomendacion: data.short.recomendaciones[0]?.mercado || "Sin valor claro",
+    ev: data.short.recomendaciones[0]?.valor_esperado || null
+  });
+
+  localStorage.setItem("predictionHistoryV10", JSON.stringify(history.slice(0, 20)));
+  renderHistory();
+}
+
+function renderHistory() {
+  const history = JSON.parse(localStorage.getItem("predictionHistoryV10") || "[]");
+
+  if (!history.length) {
+    historyList.innerHTML = `<div class="wcp-error">Todavía no has analizado partidos.</div>`;
+    return;
+  }
+
+  historyList.innerHTML = history.map((item, index) => `
+    <article class="wcp-ranking-item">
+      <div class="wcp-rank-number">${index + 1}</div>
+      <div class="wcp-ranking-main">
+        <strong>${flagHtml(item.code_a)} ${item.match} ${flagHtml(item.code_b)}</strong>
+        <p>${item.resumen}</p>
+      </div>
+      <div class="wcp-ranking-value">
+        <div class="wcp-ev">${item.ev ? `+${item.ev}%` : "—"}</div>
+        <span class="wcp-tag">${new Date(item.date).toLocaleString("es-ES")}</span>
+      </div>
+    </article>
+  `).join("");
+}
+
+document.querySelectorAll(".wcp-tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".wcp-tab").forEach(tab => tab.classList.remove("wcp-tab-active"));
+    document.querySelectorAll(".wcp-tab-panel").forEach(panel => panel.classList.remove("wcp-tab-panel-active"));
+
+    button.classList.add("wcp-tab-active");
+
+    const panelId = `${button.dataset.tab}Panel`;
+    document.getElementById(panelId).classList.add("wcp-tab-panel-active");
+
+    if (button.dataset.tab === "ranking") renderRanking();
+    if (button.dataset.tab === "history") renderHistory();
+  });
+});
+
+refreshBtn.addEventListener("click", () => {
+  loadMatches();
+});
+
+rankingBtn.addEventListener("click", () => loadRanking(true));
+searchInput.addEventListener("input", () => renderMatches(currentMatches));
+groupFilter.addEventListener("change", () => renderMatches(currentMatches));
+confidenceFilter.addEventListener("change", renderRanking);
+marketFilter.addEventListener("change", renderRanking);
+
+clearHistoryBtn.addEventListener("click", () => {
+  localStorage.removeItem("predictionHistoryV10");
+  renderHistory();
+});
+
+loadMatches();
+renderHistory();

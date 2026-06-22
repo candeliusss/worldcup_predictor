@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>World Cup Predictor</title>
+  <link rel="stylesheet" href="/static/v11.css?v=11">
+</head>
+<body>
+  <main class="wcp-shell">
+    <header class="wcp-hero">
+      <div class="wcp-brand-row">
+        <div class="wcp-logo"><span>W</span></div>
+        <div>
+          <p class="wcp-kicker">World Cup Predictor</p>
+          <h1>Dashboard predictivo de partidos</h1>
+        </div>
+      </div>
+
+      <p class="wcp-subtitle">
+        Predicción estadística, cuotas de mercado, ranking de valor y estadísticas avanzadas de partido.
+      </p>
+
+      <div class="wcp-hero-actions">
+        <button id="refreshBtn" class="wcp-btn wcp-btn-primary">Actualizar datos</button>
+      </div>
+    </header>
+
+    <section class="wcp-kpi-grid">
+      <article class="wcp-kpi"><span>Partidos cargados</span><strong id="matchesCount">—</strong></article>
+      <article class="wcp-kpi"><span>Oportunidades detectadas</span><strong id="valueCount">—</strong></article>
+      <article class="wcp-kpi"><span>Mayor EV encontrado</span><strong id="bestEv">—</strong></article>
+    </section>
+
+    <nav class="wcp-tabs">
+      <button class="wcp-tab wcp-tab-active" data-tab="matches">Partidos</button>
+      <button class="wcp-tab" data-tab="ranking">Ranking de valor</button>
+      <button class="wcp-tab" data-tab="history">Historial</button>
+    </nav>
+
+    <section id="matchesPanel" class="wcp-tab-panel wcp-tab-panel-active">
+      <div class="wcp-layout">
+        <aside class="wcp-card wcp-left">
+          <div class="wcp-panel-head">
+            <div>
+              <h2>Partidos</h2>
+              <p class="wcp-panel-sub">Filtra y selecciona el encuentro a analizar.</p>
+            </div>
+          </div>
+
+          <div class="wcp-filters">
+            <input id="searchInput" class="wcp-input" type="search" placeholder="Buscar equipo...">
+            <select id="groupFilter" class="wcp-select"><option value="">Todos los grupos</option></select>
+          </div>
+
+          <div id="matchesList" class="wcp-match-list"></div>
+        </aside>
+
+        <section class="wcp-card wcp-right">
+          <div id="emptyState" class="wcp-empty">
+            <h2>Selecciona un partido</h2>
+            <p>Haz clic en <strong>Analizar</strong> para obtener recomendación, probabilidades, métricas del modelo y estadísticas avanzadas.</p>
+          </div>
+
+          <div id="resultContent" class="wcp-hidden">
+            <p class="wcp-kicker">Análisis del partido</p>
+            <h2 id="matchTitle" class="wcp-result-title"></h2>
+            <p id="summaryText" class="wcp-summary"></p>
+
+            <div class="wcp-metrics">
+              <article id="predictionCard" class="wcp-mini-card">
+                <span>Pronóstico más probable</span>
+                <strong id="bestPrediction"></strong>
+                <small id="bestPredictionMeta"></small>
+              </article>
+
+              <article class="wcp-mini-card">
+                <span>Marcador más probable</span>
+                <strong id="bestScore"></strong>
+                <small id="bestScoreMeta"></small>
+              </article>
+            </div>
+
+            <section class="wcp-section-block">
+              <div class="wcp-section-head">
+                <h3>Recomendaciones con valor</h3>
+                <span class="wcp-legend">
+                  <span class="wcp-dot wcp-dot-high"></span> Alta
+                  <span class="wcp-dot wcp-dot-mid"></span> Media
+                  <span class="wcp-dot wcp-dot-low"></span> Baja
+                </span>
+              </div>
+              <div id="recommendations" class="wcp-recommendations"></div>
+            </section>
+
+            <section class="wcp-section-block">
+              <h3>Probabilidades principales</h3>
+              <div id="probabilities" class="wcp-probabilities"></div>
+            </section>
+
+            <section class="wcp-section-block">
+              <h3>Métricas del modelo</h3>
+              <div id="modelMetrics" class="wcp-model-grid"></div>
+            </section>
+
+            <section class="wcp-section-block">
+              <div class="wcp-section-head">
+                <div>
+                  <h3>Estadísticas avanzadas</h3>
+                  <p class="wcp-panel-sub">Córners, remates, posesión, alineaciones y jugadores si API-Football tiene datos del partido.</p>
+                </div>
+                <button id="advancedStatsBtn" class="wcp-btn wcp-btn-secondary">Cargar estadísticas</button>
+              </div>
+              <div id="advancedStats" class="wcp-advanced"></div>
+            </section>
+
+            <p class="wcp-warning">Aviso: modelo estadístico orientativo. No garantiza aciertos ni beneficios.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="rankingPanel" class="wcp-tab-panel">
+      <div class="wcp-card wcp-full">
+        <div class="wcp-panel-head">
+          <div>
+            <h2>Ranking de valor</h2>
+            <p class="wcp-panel-sub">Mercados ordenados por valor esperado para los partidos disponibles.</p>
+          </div>
+          <button id="rankingBtn" class="wcp-btn wcp-btn-primary">Actualizar ranking</button>
+        </div>
+
+        <div class="wcp-filters wcp-ranking-filters">
+          <select id="confidenceFilter" class="wcp-select">
+            <option value="">Todas las confianzas</option>
+            <option value="alta">Confianza alta</option>
+            <option value="media">Confianza media</option>
+            <option value="baja">Confianza baja</option>
+          </select>
+          <select id="marketFilter" class="wcp-select">
+            <option value="">Todos los mercados</option>
+            <option value="gana">Ganador</option>
+            <option value="Over">Over</option>
+            <option value="Under">Under</option>
+            <option value="Ambos">Ambos marcan</option>
+          </select>
+        </div>
+
+        <div id="rankingList" class="wcp-ranking-list"></div>
+      </div>
+    </section>
+
+    <section id="historyPanel" class="wcp-tab-panel">
+      <div class="wcp-card wcp-full">
+        <div class="wcp-panel-head">
+          <div>
+            <h2>Historial</h2>
+            <p class="wcp-panel-sub">Últimos análisis guardados localmente en este navegador.</p>
+          </div>
+          <button id="clearHistoryBtn" class="wcp-btn wcp-btn-secondary">Borrar historial</button>
+        </div>
+        <div id="historyList" class="wcp-ranking-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/v11.js?v=11"></script>
+</body>
+</html>

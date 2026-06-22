@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mundial Betting App v6</title>
+  <link rel="stylesheet" href="/static/styles.css?v=6">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Mundial Betting App v6</p>
+        <h1>Predicciones limpias, sin que se pise nada</h1>
+        <p class="subtitle">Elige un partido, mira la recomendación directa y consulta el ranking de valor.</p>
+      </div>
+      <button id="refreshBtn" class="primary">Actualizar</button>
+    </header>
+
+    <section class="status-grid">
+      <article class="status-card">
+        <span>Estado</span>
+        <strong id="statusText">Cargando...</strong>
+      </article>
+      <article class="status-card">
+        <span>Fuente de partidos</span>
+        <strong id="sourceText">—</strong>
+      </article>
+      <article class="status-card">
+        <span>Filtro EV mínimo</span>
+        <strong id="evText">—</strong>
+      </article>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="matches">Partidos</button>
+      <button class="tab" data-tab="ranking">Ranking de valor</button>
+      <button class="tab" data-tab="history">Historial</button>
+    </nav>
+
+    <section id="matchesTab" class="tab-panel active-panel main-grid">
+      <aside class="panel matches-panel">
+        <div class="panel-title">
+          <h2>Partidos</h2>
+          <input id="searchInput" type="search" placeholder="Buscar equipo...">
+        </div>
+        <div id="matchesList" class="matches-list"></div>
+      </aside>
+
+      <section class="panel result-panel">
+        <div id="emptyState" class="empty-state">
+          <h2>Selecciona un partido</h2>
+          <p>Clica en “Analizar” y te diré directamente qué opción ve mejor el modelo.</p>
+        </div>
+
+        <div id="resultContent" class="hidden">
+          <p class="eyebrow">Resultado del modelo</p>
+          <h2 id="matchTitle" class="match-title"></h2>
+          <p id="summaryText" class="summary-box"></p>
+
+          <div class="metric-grid">
+            <article class="metric-card">
+              <span>Pronóstico más probable</span>
+              <strong id="bestPrediction"></strong>
+              <small id="bestPredictionMeta"></small>
+            </article>
+            <article class="metric-card">
+              <span>Marcador más probable</span>
+              <strong id="bestScore"></strong>
+              <small id="bestScoreMeta"></small>
+            </article>
+          </div>
+
+          <h3>Recomendaciones con valor</h3>
+          <div id="recommendations" class="recommendations"></div>
+
+          <h3>Probabilidades principales</h3>
+          <div id="probabilities" class="probabilities"></div>
+
+          <p class="warning">Modelo estadístico básico. No garantiza aciertos ni beneficios.</p>
+        </div>
+      </section>
+    </section>
+
+    <section id="rankingTab" class="tab-panel panel full-panel">
+      <div class="panel-title">
+        <div>
+          <p class="eyebrow">Ranking automático</p>
+          <h2>Mejores oportunidades</h2>
+          <p class="subtitle small">Ordenado por valor esperado. Solo enseña mercados que pasan el filtro EV mínimo.</p>
+        </div>
+        <button id="rankingBtn" class="primary">Actualizar ranking</button>
+      </div>
+      <div id="rankingList" class="ranking-list"></div>
+    </section>
+
+    <section id="historyTab" class="tab-panel panel full-panel">
+      <div class="panel-title">
+        <div>
+          <p class="eyebrow">Historial local</p>
+          <h2>Últimos análisis</h2>
+          <p class="subtitle small">Se guarda solo en tu navegador.</p>
+        </div>
+        <button id="clearHistoryBtn" class="secondary">Borrar historial</button>
+      </div>
+      <div id="historyList" class="ranking-list"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js?v=6"></script>
+</body>
+</html>

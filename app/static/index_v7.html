@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mundial Betting App v7</title>
+  <link rel="stylesheet" href="/static/v7.css?v=7">
+</head>
+<body>
+  <main class="v7-shell">
+    <header class="v7-hero">
+      <div>
+        <p class="v7-kicker">Mundial Betting App v7</p>
+        <h1>Predicciones claras, tarjetas limpias</h1>
+        <p class="v7-subtitle">Selecciona un partido, mira la recomendación directa y consulta el ranking de valor.</p>
+      </div>
+      <button id="refreshBtn" class="v7-btn v7-btn-primary">Actualizar</button>
+    </header>
+
+    <section class="v7-status-grid">
+      <article class="v7-status">
+        <span>Estado</span>
+        <strong id="statusText">Cargando...</strong>
+      </article>
+      <article class="v7-status">
+        <span>Fuente</span>
+        <strong id="sourceText">—</strong>
+      </article>
+      <article class="v7-status">
+        <span>EV mínimo</span>
+        <strong id="evText">—</strong>
+      </article>
+    </section>
+
+    <nav class="v7-tabs">
+      <button class="v7-tab v7-tab-active" data-tab="matches">Partidos</button>
+      <button class="v7-tab" data-tab="ranking">Ranking de valor</button>
+      <button class="v7-tab" data-tab="history">Historial</button>
+    </nav>
+
+    <section id="matchesPanel" class="v7-tab-panel v7-tab-panel-active">
+      <div class="v7-layout">
+        <aside class="v7-card v7-left">
+          <div class="v7-panel-head">
+            <h2>Partidos</h2>
+            <input id="searchInput" class="v7-search" type="search" placeholder="Buscar equipo...">
+          </div>
+          <div id="matchesList" class="v7-match-list"></div>
+        </aside>
+
+        <section class="v7-card v7-right">
+          <div id="emptyState" class="v7-empty">
+            <h2>Selecciona un partido</h2>
+            <p>Clica en “Analizar” y te diré directamente qué opción ve mejor el modelo.</p>
+          </div>
+
+          <div id="resultContent" class="v7-hidden">
+            <p class="v7-kicker">Resultado del modelo</p>
+            <h2 id="matchTitle" class="v7-result-title"></h2>
+            <p id="summaryText" class="v7-summary"></p>
+
+            <div class="v7-metrics">
+              <article class="v7-mini-card">
+                <span>Pronóstico más probable</span>
+                <strong id="bestPrediction"></strong>
+                <small id="bestPredictionMeta"></small>
+              </article>
+
+              <article class="v7-mini-card">
+                <span>Marcador más probable</span>
+                <strong id="bestScore"></strong>
+                <small id="bestScoreMeta"></small>
+              </article>
+            </div>
+
+            <h3>Recomendaciones con valor</h3>
+            <div id="recommendations" class="v7-recommendations"></div>
+
+            <h3>Probabilidades principales</h3>
+            <div id="probabilities" class="v7-probabilities"></div>
+
+            <p class="v7-warning">Modelo estadístico básico. No garantiza aciertos ni beneficios.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="rankingPanel" class="v7-tab-panel">
+      <div class="v7-card v7-full">
+        <div class="v7-panel-head">
+          <div>
+            <p class="v7-kicker">Ranking automático</p>
+            <h2>Mejores oportunidades</h2>
+            <p class="v7-subtitle v7-small">Ordenado por valor esperado.</p>
+          </div>
+          <button id="rankingBtn" class="v7-btn v7-btn-primary">Actualizar ranking</button>
+        </div>
+        <div id="rankingList" class="v7-ranking-list"></div>
+      </div>
+    </section>
+
+    <section id="historyPanel" class="v7-tab-panel">
+      <div class="v7-card v7-full">
+        <div class="v7-panel-head">
+          <div>
+            <p class="v7-kicker">Historial local</p>
+            <h2>Últimos análisis</h2>
+            <p class="v7-subtitle v7-small">Se guarda solo en tu navegador.</p>
+          </div>
+          <button id="clearHistoryBtn" class="v7-btn v7-btn-secondary">Borrar historial</button>
+        </div>
+        <div id="historyList" class="v7-ranking-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/v7.js?v=7"></script>
+</body>
+</html>

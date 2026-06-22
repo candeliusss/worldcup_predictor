@@ -1,0 +1,11 @@
+{
+  "France": {
+    "id": 2,
+    "name": "France",
+    "code": "FRA",
+    "country": "France",
+    "national": true,
+    "logo": "https://media.api-sports.io/football/teams/2.png",
+    "source": "diagnostic_override"
+  }
+}
